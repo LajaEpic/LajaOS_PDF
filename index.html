@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Split PDF files 100% locally in your browser. Zero uploads, instant streaming previews, custom ranges, page extraction, and max file size splitting.">
+  <title>Split PDF — PDF Ultra Splitter (100% Local)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/default-logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="topNavbar">
+    <div class="navbar-left">
+      <a href="#split" class="brand-link" id="brandLogoLink" aria-label="PDF Ultra Splitter Home">
+        <img src="./assets/default-logo.svg" alt="PDF Ultra Splitter" class="brand-logo">
+      </a>
+
+      <nav class="navbar-nav" aria-label="PDF Tools">
+        <button type="button" class="nav-link nav-in-progress" data-tool="Merge PDF" title="Merge PDF — In Progress">
+          <span>MERGE PDF</span>
+          <span class="nav-badge">Soon</span>
+        </button>
+
+        <a href="#split" class="nav-link is-active" aria-current="page">
+          <span>SPLIT PDF</span>
+        </a>
+
+        <button type="button" class="nav-link nav-in-progress" data-tool="Compress PDF" title="Compress PDF — In Progress">
+          <span>COMPRESS PDF</span>
+          <span class="nav-badge">Soon</span>
+        </button>
+
+        <button type="button" class="nav-link nav-in-progress" data-tool="Convert PDF" title="Convert PDF — In Progress">
+          <span>CONVERT PDF</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-link nav-in-progress" data-tool="All PDF Tools" title="All PDF Tools — In Progress">
+          <span>ALL PDF TOOLS</span>
+          <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="navbar-right">
+      <div class="privacy-badge" title="All PDF processing happens locally in your browser. Zero files are ever uploaded.">
+        <svg class="privacy-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2l6 2.5v4.8c0 4-2.6 7.4-6 8.7-3.4-1.3-6-4.7-6-8.7V4.5L10 2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M7.3 10.2l1.8 1.8 3.6-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>100% Local</span>
+      </div>
+
+      <button type="button" class="tools-grid-btn nav-in-progress" id="btnAllToolsGrid" data-tool="All PDF Tools" aria-label="All PDF Tools" title="All PDF Tools — In Progress">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <circle cx="4" cy="4" r="1.7"/>
+          <circle cx="10" cy="4" r="1.7"/>
+          <circle cx="16" cy="4" r="1.7"/>
+          <circle cx="4" cy="10" r="1.7"/>
+          <circle cx="10" cy="10" r="1.7"/>
+          <circle cx="16" cy="10" r="1.7"/>
+          <circle cx="4" cy="16" r="1.7"/>
+          <circle cx="10" cy="16" r="1.7"/>
+          <circle cx="16" cy="16" r="1.7"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hidden File Input -->
+  <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden>
+
+  <!-- Main App Shell -->
+  <main class="app-main">
+    <!-- 1. Landing View -->
+    <section class="view-landing" id="viewLanding" aria-label="Select PDF file">
+      <div class="landing-hero">
+        <h1 class="landing-title">Split PDF file</h1>
+        <p class="landing-subtitle">
+          Separate one page or a whole set for easy conversion into independent PDF files.
+        </p>
+
+        <div class="landing-cta-wrap">
+          <button type="button" class="btn-select-pdf" id="btnSelectPdf">
+            Select PDF file
+          </button>
+          <p class="landing-drop-hint">or drop PDF here</p>
+        </div>
+      </div>
+
+      <footer class="landing-footer">
+        <span>&copy; PDF Ultra Splitter - 100% Local Client-Side &bull; Zero Uploads</span>
+      </footer>
+    </section>
+
+    <!-- 2. Split Workspace View -->
+    <section class="view-workspace hidden" id="viewWorkspace" aria-label="PDF Split Workspace">
+      <!-- Left Preview Column -->
+      <div class="preview-column">
+        <div class="workspace-filebar">
+          <div class="filebar-info">
+            <div class="filebar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M14 2v6h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="filebar-text">
+              <div class="filebar-name" id="workspaceFileName">document.pdf</div>
+              <div class="filebar-meta" id="workspaceFileMeta">0 pages &bull; 0 KB</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-change-pdf" id="btnChangePdf">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 10a7 7 0 0 1 12.1-4.8L17 7M17 3v4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 10a7 7 0 0 1-12.1 4.8L3 13M3 17v-4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Select another PDF</span>
+          </button>
+        </div>
+
+        <div class="preview-scroll">
+          <div class="preview-canvas" id="previewCanvas" aria-live="polite"></div>
+        </div>
+
+        <div class="preview-pagination hidden" id="previewPagination">
+          <button type="button" class="pager-btn" id="btnPrevBatch" aria-label="Previous batch">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Previous</span>
+          </button>
+          <span class="pager-info" id="batchInfo">Batch 1 of 1</span>
+          <button type="button" class="pager-btn" id="btnNextBatch" aria-label="Next batch">
+            <span>Next</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="split-sidebar" id="splitSidebar" aria-label="Split options">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Split</h2>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="split-tabs" role="tablist" aria-label="Split method">
+          <button type="button" class="split-tab is-active" id="tabRange" data-tab="range" role="tab" aria-selected="true" aria-controls="panelRange">
+            <span class="tab-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <svg class="tab-icon" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+              <path d="M7 5H3v22h4M29 5h4v22h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 2.5"/>
+              <rect x="8" y="9" width="8" height="14" rx="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M16.5 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="20" y="9" width="8" height="14" rx="1.5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="tab-label">Range</span>
+          </button>
+
+          <button type="button" class="split-tab" id="tabPages" data-tab="pages" role="tab" aria-selected="false" aria-controls="panelPages">
+            <span class="tab-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <svg class="tab-icon" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M14 16h4M18 7v18M18 7h5M18 16h5M18 25h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="23" y="3.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="23" y="12.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="23" y="21.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span class="tab-label">Pages</span>
+          </button>
+
+          <button type="button" class="split-tab" id="tabSize" data-tab="size" role="tab" aria-selected="false" aria-controls="panelSize">
+            <span class="tab-check" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <svg class="tab-icon" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="11" height="13" rx="1.5" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="20" y="5" width="9" height="10" rx="1.4" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="20" y="19" width="7" height="8" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M16 14l4-4M16 19l4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+            </svg>
+            <span class="tab-label">Size</span>
+          </button>
+        </div>
+
+        <!-- Scrollable Controls Area -->
+        <div class="sidebar-body">
+          <!-- Panel 1: Range -->
+          <div class="tab-panel" id="panelRange" role="tabpanel" aria-labelledby="tabRange">
+            <div class="control-label">Range mode:</div>
+            <div class="range-mode-group" role="group" aria-label="Range mode">
+              <button type="button" class="range-mode-btn is-active" id="btnModeCustom" data-mode="custom">
+                Custom
+              </button>
+              <button type="button" class="range-mode-btn" id="btnModeFixed" data-mode="fixed">
+                Fixed
+              </button>
+              <button type="button" class="range-mode-btn" id="btnModeSmart" data-mode="smart">
+                <span>Smart</span>
+                <svg class="sparkle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M10 1.5l1.6 4.9 4.9 1.6-4.9 1.6L10 14.5l-1.6-4.9L3.5 8l4.9-1.6L10 1.5z"/>
+                  <path d="M16 12.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Subpanel: Custom Ranges -->
+            <div class="range-subpanel" id="subpanelCustom">
+              <div class="ranges-list" id="rangesList"></div>
+
+              <div class="add-range-wrap">
+                <button type="button" class="btn-add-range" id="btnAddRange">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span>Add Range</span>
+                </button>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkMergeRanges">
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="checkbox-text">Merge all ranges in one PDF file.</span>
+              </label>
+            </div>
+
+            <!-- Subpanel: Fixed Ranges -->
+            <div class="range-subpanel hidden" id="subpanelFixed">
+              <div class="field-group">
+                <label class="field-label" for="inputFixedEvery">Split into page ranges of:</label>
+                <div class="number-stepper-wrap">
+                  <input type="number" id="inputFixedEvery" class="text-input number-input" min="1" value="1" inputmode="numeric">
+                  <span class="input-suffix">pages</span>
+                </div>
+              </div>
+
+              <div class="info-box" id="fixedSummaryBox">
+                This PDF will be split into separate files based on the page interval above.
+              </div>
+            </div>
+
+            <!-- Subpanel: Smart Split (In Progress) -->
+            <div class="range-subpanel hidden" id="subpanelSmart">
+              <div class="coming-soon-card">
+                <div class="coming-soon-header">
+                  <svg class="coming-soon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4-6.4-2.1 6.4-2.1L12 2z"/>
+                    <path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/>
+                  </svg>
+                  <span class="status-pill-warn">In Progress</span>
+                </div>
+                <h3 class="coming-soon-title">Smart Auto-Split</h3>
+                <p class="coming-soon-text">
+                  Intelligent chapter, bookmark, and blank-page detection is planned for a future update. Right now, use <strong>Custom</strong> or <strong>Fixed</strong> ranges for instant 100% local splitting.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Pages -->
+          <div class="tab-panel hidden" id="panelPages" role="tabpanel" aria-labelledby="tabPages">
+            <div class="control-label">Extract mode:</div>
+            <div class="extract-mode-group" role="group" aria-label="Extract mode">
+              <button type="button" class="extract-mode-btn is-active" id="btnExtractAll" data-extract="all">
+                Extract all pages
+              </button>
+              <button type="button" class="extract-mode-btn" id="btnExtractSelect" data-extract="select">
+                Select pages
+              </button>
+            </div>
+
+            <div class="extract-select-controls hidden" id="extractSelectControls">
+              <div class="field-group">
+                <label class="field-label" for="inputPagesToExtract">Pages to extract:</label>
+                <input type="text" id="inputPagesToExtract" class="text-input" placeholder="e.g. 1-5, 8, 11-20" autocomplete="off" spellcheck="false">
+              </div>
+
+              <div class="helper-btn-row">
+                <button type="button" class="btn-helper" id="btnSelectAllPages">Select all</button>
+                <button type="button" class="btn-helper" id="btnClearSelectedPages">Clear</button>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkMergeExtracted">
+                <span class="checkbox-box" aria-hidden="true"></span>
+                <span class="checkbox-text">Merge extracted pages into one PDF file.</span>
+              </label>
+            </div>
+
+            <div class="info-box" id="pagesSummaryBox">
+              Every page of this PDF will be converted into an independent PDF file.
+            </div>
+          </div>
+
+          <!-- Panel 3: Size -->
+          <div class="tab-panel hidden" id="panelSize" role="tabpanel" aria-labelledby="tabSize">
+            <div class="field-group">
+              <label class="field-label" for="inputMaxSize">Maximum file size:</label>
+              <div class="size-input-row">
+                <input type="number" id="inputMaxSize" class="text-input number-input" min="0.1" step="0.5" value="5" inputmode="decimal">
+                <select id="selectSizeUnit" class="select-input" aria-label="File size unit">
+                  <option value="MB" selected>MB</option>
+                  <option value="KB">KB</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="info-box" id="sizeSummaryBox">
+              Splits your PDF into sequential chunks keeping each output file under the target size limit.
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom CTA -->
+        <div class="sidebar-footer">
+          <button type="button" class="btn-split-cta" id="btnSplitPdf">
+            <span>Split PDF</span>
+            <svg class="cta-arrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M10.5 8.2L14.3 12l-3.8 3.8M7.8 12h6.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Result View -->
+    <section class="view-result hidden" id="viewResult" aria-label="Split complete">
+      <div class="result-card">
+        <div class="result-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M15 24.5l6.2 6.2L33.5 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="result-headline" id="resultHeadline">PDF has been split!</h1>
+        <p class="result-summary" id="resultSummary">Your files are ready to download locally.</p>
+
+        <div class="result-primary-actions">
+          <button type="button" class="btn-download-primary" id="btnDownloadPrimary">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download files</span>
+          </button>
+
+          <button type="button" class="btn-save-folder hidden" id="btnSaveToFolder">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            </svg>
+            <span>Save to folder</span>
+          </button>
+        </div>
+
+        <div class="result-files-list" id="resultFilesList"></div>
+
+        <div class="result-secondary-actions">
+          <button type="button" class="btn-secondary" id="btnBackToEdit">
+            &larr; Back to edit
+          </button>
+          <button type="button" class="btn-secondary" id="btnSplitAnother">
+            Split another PDF
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Drag & Drop Overlay -->
+  <div class="drop-overlay hidden" id="dropOverlay" aria-hidden="true">
+    <div class="drop-overlay-inner">
+      <svg class="drop-overlay-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 31V11m0 0l-8 8m8-8l8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 31v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="drop-overlay-title">Drop your PDF file here</p>
+      <p class="drop-overlay-sub">Processed 100% locally in your browser</p>
+    </div>
+  </div>
+
+  <!-- In Progress Tool Modal -->
+  <div class="modal-overlay hidden" id="inProgressModal" role="dialog" aria-modal="true" aria-labelledby="inProgressToolName">
+    <div class="modal-backdrop" id="inProgressBackdrop"></div>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-pill-row">
+        <span class="status-pill-warn">In Progress</span>
+      </div>
+      <h2 class="modal-title" id="inProgressToolName">Tool Name</h2>
+      <p class="modal-body-text">
+        This tool is currently in progress. Right now, Split PDF is live and ready to use.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-primary" id="btnCloseInProgress">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Splitting Progress Modal -->
+  <div class="modal-overlay hidden" id="progressModal" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-card-sm">
+      <h2 class="modal-title" id="progressTitle">Splitting PDF...</h2>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <p class="modal-body-text progress-text" id="progressText">Preparing pages locally...</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnCancelSplit">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Prompt Modal -->
+  <div class="modal-overlay hidden" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-icon-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="passwordModalTitle">Password required</h2>
+      <p class="modal-body-text">
+        This PDF is protected. Enter its password to open and preview it locally.
+      </p>
+      <div class="field-group">
+        <input type="password" id="inputPdfPassword" class="text-input" placeholder="Enter PDF password" autocomplete="off">
+        <p class="field-error hidden" id="passwordError"></p>
+      </div>
+      <div class="modal-actions modal-actions-split">
+        <button type="button" class="btn-secondary" id="btnCancelPassword">Cancel</button>
+        <button type="button" class="btn-modal-primary" id="btnSubmitPassword">Unlock PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Vendored Libraries & App Scripts (Relative paths for GitHub Pages) -->
+  <script src="./vendor/pdf.min.js"></script>
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script src="./vendor/jszip.min.js"></script>
+  <script src="./js/pdf-engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

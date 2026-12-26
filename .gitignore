@@ -1,0 +1,13 @@
+# Test PDFs & local build staging
+test-samples/
+_site/
+
+# Python / Node local artifacts
+.venv/
+node_modules/
+__pycache__/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
